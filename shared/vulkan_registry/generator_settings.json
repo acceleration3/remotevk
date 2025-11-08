@@ -1,0 +1,17 @@
+{
+    "extensions": [
+        "VK_KHR_surface",
+        "VK_KHR_swapchain",
+        "VK_KHR_wayland_surface",
+        "VK_AMD_anti_lag"
+    ],
+    "platforms": [
+        "wayland"
+    ],
+    "max_version": "1.4",
+    "max_extension_number": 638,
+    "command_blacklist": [
+        "vkGetInstanceProcAddr",
+        "vkGetDeviceProcAddr"
+    ]
+}

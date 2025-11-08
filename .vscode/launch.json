@@ -1,0 +1,93 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug: shared_source_generator",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/shared/generator/shared_source_generator",
+            "args": [
+                "/usr/share/vulkan/registry/vk.xml",
+                "${workspaceFolder}/shared/include"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false
+        },
+        {
+            "name": "Debug: icd_source_generator",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/icd/generator/icd_source_generator",
+            "args": [
+                "/usr/share/vulkan/registry/vk.xml",
+                "${workspaceFolder}/icd/source/generated_wrappers.cpp"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false
+        },
+        {
+            "name": "Debug: ICD (via vkcubepp)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "/usr/bin/vkcubepp",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false,
+            "console": "integratedTerminal",
+            "env": {
+                "VK_ICD_FILENAMES": "${workspaceFolder}/build/icd/remotevk_icd.json",
+                "LD_LIBRARY_PATH": "${workspaceFolder}/build/shared:${workspaceFolder}/build/icd:${env:LD_LIBRARY_PATH}",
+                //"VK_LOADER_DEBUG": "all"
+            },
+            "preLaunchTask": "prepare-icd-launch"
+        },
+        {
+            "name": "Debug: ICD (via vkcube)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "/usr/bin/vkcube",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false,
+            "console": "integratedTerminal",
+            "env": {
+                "VK_ICD_FILENAMES": "${workspaceFolder}/build/icd/remotevk_icd.json",
+                "LD_LIBRARY_PATH": "${workspaceFolder}/build/shared:${workspaceFolder}/build/icd:${env:LD_LIBRARY_PATH}",
+                //"VK_LOADER_DEBUG": "all"
+            },
+            "preLaunchTask": "prepare-icd-launch"
+        },
+        {
+            "name": "Debug: Server",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/server/server",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false,
+            "console": "integratedTerminal",
+            "env": {
+                "LD_LIBRARY_PATH": "${workspaceFolder}/build/shared:${env:LD_LIBRARY_PATH}"
+            },
+            "preLaunchTask": "build-server"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Debug: Server and ICD (Compound)",
+            "configurations": [
+                "Debug: Server",
+                "Debug: ICD (via vkcubepp)"
+            ],
+            "stopAll": true,
+            "presentation": {
+                "hidden": false,
+                "group": "",
+                "order": 1
+            }
+        }
+    ]
+}

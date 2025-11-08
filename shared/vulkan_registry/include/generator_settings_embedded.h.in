@@ -1,0 +1,11 @@
+#pragma once
+
+#include <string>
+
+namespace vulkan_registry_internal {
+// Embedded generator settings JSON
+// This file is auto-generated from generator_settings.json
+// The JSON is embedded as a raw string literal
+inline const std::string embedded_generator_settings_json =
+    R"JSON(@GENERATOR_SETTINGS_JSON_CONTENT@)JSON";
+} // namespace vulkan_registry_internal
